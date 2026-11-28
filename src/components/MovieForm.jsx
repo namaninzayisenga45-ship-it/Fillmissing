@@ -17,11 +17,32 @@ export function MovieForm({ setMovies, setError }) {
     setDraft((current) => ({ ...current, [name]: value }));
   }
 
-  function addMovie(event) {
-    event.preventDefault();
-    void setMovies;
-    void setError;
-  }
+  
+function addMovie(event) {
+  event.preventDefault();
+
+  const newMovie = {
+    id: `custom-${Date.now()}`,
+    title: draft.title.trim(),
+    year: draft.year || "Unknown",
+    genres: draft.genres
+      .split(",")
+      .map((genre) => genre.trim())
+      .filter(Boolean),
+    rating: Number(draft.rating) || 0,
+    image: draft.image,
+    imageLarge: draft.image,
+    summary: draft.summary || "No description available.",
+    runtime: "Unknown",
+    status: "Unknown",
+    language: "Unknown",
+  };
+
+  setMovies((current) => [newMovie, ...current]);
+  setError("");
+  setDraft(EMPTY);
+}
+
 
   return (
     <form className="panel" onSubmit={addMovie}>

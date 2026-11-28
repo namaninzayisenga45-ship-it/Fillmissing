@@ -1,4 +1,19 @@
 export function CategoryStats({ movies }) {
-  void movies;
-  return <p className="quiet">Genre counts show up here after the shows load.</p>;
+  const counts = {};
+
+  movies.forEach((movie) => {
+    movie.genres.forEach((genre) => {
+      counts[genre] = (counts[genre] || 0) + 1;
+    });
+  });
+
+  return (
+    <p className="quiet">
+      {Object.entries(counts).map(([genre, count]) => (
+        <span key={genre}>
+          {genre}: {count}{" "}
+        </span>
+      ))}
+    </p>
+  );
 }

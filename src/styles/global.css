@@ -144,7 +144,7 @@ td.rating { font-weight: 700; }
 .chip, .step, .text-button, .primary, .panel button, .dialog button {
   border: 0;
   border-radius: 999px;
-  background: #f3ecdf;
+  background: #ac802e;
 }
 
 .chip, .step { height: 34px; padding: 0 12px; }

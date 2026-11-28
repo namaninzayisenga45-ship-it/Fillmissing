@@ -20,10 +20,24 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
   }
 
   function saveMovie(event) {
-    event.preventDefault();
-    void setMovies;
-    void setError;
-  }
+  event.preventDefault();
+
+  const updatedMovie = {
+    ...movie,
+    title: draft.title.trim(),
+    rating: Number(draft.rating) || 0,
+    summary: draft.summary.trim() || "No description available.",
+  };
+
+  setMovies((current) =>
+    current.map((item) =>
+      item.id === movie.id ? updatedMovie : item
+    )
+  );
+
+  setError("");
+  onClose();
+}
 
   return (
     <div className="dialog-back" role="presentation" onClick={onClose}>
